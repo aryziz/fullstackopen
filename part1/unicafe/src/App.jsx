@@ -56,7 +56,8 @@ const App = () => {
       <Button onClick={handleGoodClick} text="Good" />
       <Button onClick={handleNeutralClick} text="Neutral" />
       <Button onClick={handleBadClick} text="Bad" />
-      <Statistics data={stats} />
+      {good + neutral + bad > 0 && <Statistics data={stats} />}
+      {good + neutral + bad === 0 && <p>No feedback given</p>}
     </div>
   )
 }
