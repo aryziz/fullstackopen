@@ -6,25 +6,25 @@ const Header = ({ text }) => {
   )
 }
 
-const MetricDisplay = ({ text, metric }) => {
+const StatisticLine = ({ text, value }) => {
   return (
-    <p>{text}: {metric}</p>
+    <p>{text}: {value}</p>
   )
 }
 
 
-const Statistics = ({ data }) => {
+const Statistics = ({ props }) => {
 
-  let all = data.good + data.neutral + data.bad;
+  let all = props.good + props.neutral + props.bad;
 
   return (<div>
     <h2>Statistics</h2>
-    <MetricDisplay text="Good" metric={data.good} />
-    <MetricDisplay text="Neutral" metric={data.neutral} />
-    <MetricDisplay text="Bad" metric={data.bad} />
-    <MetricDisplay text="All" metric={all} />
-    {all !== 0 && <MetricDisplay text="Average" metric={((data.good - data.bad) / all).toFixed(5)} />}
-    {all !== 0 && <MetricDisplay text="Positive" metric={`${(data.good / all * 100).toFixed(5)}%`} />}
+    <StatisticLine text="Good" value={props.good} />
+    <StatisticLine text="Neutral" value={props.neutral} />
+    <StatisticLine text="Bad" value={props.bad} />
+    <StatisticLine text="All" value={all} />
+    {all !== 0 && <StatisticLine text="Average" value={((props.good - props.bad) / all).toFixed(5)} />}
+    {all !== 0 && <StatisticLine text="Positive" value={`${(props.good / all * 100).toFixed(5)}%`} />}
   </div>)
 }
 
@@ -56,7 +56,7 @@ const App = () => {
       <Button onClick={handleGoodClick} text="Good" />
       <Button onClick={handleNeutralClick} text="Neutral" />
       <Button onClick={handleBadClick} text="Bad" />
-      {good + neutral + bad > 0 && <Statistics data={stats} />}
+      {good + neutral + bad > 0 && <Statistics props={stats} />}
       {good + neutral + bad === 0 && <p>No feedback given</p>}
     </div>
   )
