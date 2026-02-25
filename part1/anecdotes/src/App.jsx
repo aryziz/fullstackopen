@@ -1,16 +1,12 @@
 import { useState } from 'react'
 
-const Button = ({ handleClick, text }) => {
-  return (
-    <button onClick={handleClick}>{text}</button>
-  )
-}
+const Button = ({ handleClick, text }) => (
+  <button onClick={handleClick}>{text}</button>
+)
 
-const Anecdote = ({ anecdote }) => {
-  return (
-    <p>{anecdote}</p>
-  )
-}
+const Header = ({ text }) => <h1>{text}</h1>
+
+const Anecdote = ({ anecdote }) => <p>{anecdote}</p>
 
 const App = () => {
   const anecdotes = [
@@ -25,25 +21,44 @@ const App = () => {
   ]
 
   const [selected, setSelected] = useState(0)
-  const [selectedVotes, setSelectedVotes] = useState(Array(anecdotes.length).fill(0))
+  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
+  const [topIndex, setTopIndex] = useState(null) // index of “most voted” (random among ties)
 
   const handleClickAnecdote = () => {
-    const randomIndex = Math.floor(Math.random() * anecdotes.length);
-    setSelected(randomIndex);
+    setSelected(Math.floor(Math.random() * anecdotes.length))
   }
 
   const handleClickVote = () => {
-    const copy = [...selectedVotes]
-    copy[selected] += 1;
-    setSelectedVotes(copy);
+    const copy = [...votes]
+    copy[selected] += 1
+    setVotes(copy)
+
+    const max = Math.max(...copy)
+    const tied = copy
+      .map((v, i) => (v === max ? i : null))
+      .filter((i) => i !== null)
+
+    const randomWinnerIndex = tied[Math.floor(Math.random() * tied.length)]
+    setTopIndex(randomWinnerIndex)
   }
 
   return (
     <div>
+      <Header text="Anecdote of the day" />
       <Anecdote anecdote={anecdotes[selected]} />
-      <p>has {selectedVotes[selected]} votes</p>
+      <p>has {votes[selected]} votes</p>
       <Button handleClick={handleClickVote} text="Vote" />
       <Button handleClick={handleClickAnecdote} text="Next anecdote" />
+
+      <Header text="Anecdote with most votes" />
+      {topIndex === null ? (
+        <p>No votes yet.</p>
+      ) : (
+        <>
+          <Anecdote anecdote={anecdotes[topIndex]} />
+          <p>has {votes[topIndex]} votes</p>
+        </>
+      )}
     </div>
   )
 }
